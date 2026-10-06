@@ -1,0 +1,11 @@
+﻿MotivoGapKey;MotivoMicro;MotivoMacro;Responsabilidade
+M01;Execução não realizada;Campo;Equipe de campo
+M02;Registro incorreto;Campo;Equipe de campo
+M03;Loja não informada da negociação;Comercial;Área comercial
+M04;Gerente não autorizou a execução;Comercial;Área comercial
+M05;Material promocional não entregue;Material;Logística/Material
+M06;Material promocional indisponível;Material;Logística/Material
+M07;Produto sem estoque;Estoque;Abastecimento
+M08;Estoque insuficiente;Estoque;Abastecimento
+M09;Espaço físico insuficiente;Loja;Loja
+M10;Falha no reconhecimento da execução;Sistema;Tecnologia

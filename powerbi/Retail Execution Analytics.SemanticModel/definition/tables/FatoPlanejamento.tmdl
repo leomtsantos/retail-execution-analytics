@@ -1,0 +1,95 @@
+table FatoPlanejamento
+	lineageTag: 4fdb2af8-1731-49fe-9ab5-76dd3b678b09
+
+	column PlanejamentoKey
+		dataType: string
+		lineageTag: e6a150bb-32d5-40d3-a7a0-1076f7d27a1f
+		summarizeBy: none
+		sourceColumn: PlanejamentoKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LojaKey
+		dataType: string
+		lineageTag: 1a004397-e054-4b94-ba81-16eaca8677df
+		summarizeBy: none
+		sourceColumn: LojaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaKey
+		dataType: string
+		lineageTag: 0e6b27a5-f73a-4101-942a-4e3ea3577115
+		summarizeBy: none
+		sourceColumn: TarefaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 090b8c73-5610-47ac-a205-600a5f01528b
+		summarizeBy: none
+		sourceColumn: DataInicio
+
+		variation Variation
+			isDefault
+			relationship: 3c8c3fb7-5495-447c-9e51-ef7608695d6e
+			defaultHierarchy: LocalDateTable_76c877d2-b14c-4365-8099-f0733e1d3705.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DataFim
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: df0d1fd5-f9e7-4cda-9401-c8bfbe03909d
+		summarizeBy: none
+		sourceColumn: DataFim
+
+		variation Variation
+			isDefault
+			relationship: cebff94c-7234-436f-8b2d-64e08dc4d82a
+			defaultHierarchy: LocalDateTable_bc71342e-bb8e-4704-b4c0-f52431c834b6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MetaPlanejada
+		dataType: int64
+		formatString: 0
+		lineageTag: b79da161-1f98-45ed-b568-5f1b6f3b12cf
+		summarizeBy: sum
+		sourceColumn: MetaPlanejada
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataReferencia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b9122afa-2bae-4c0a-965f-aa2e4ce27fb8
+		summarizeBy: none
+		sourceColumn: DataReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FatoPlanejamento = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\retail-execution-analytics\data\FatoPlanejamento.csv"),[Delimiter=";", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"PlanejamentoKey", type text}, {"LojaKey", type text}, {"TarefaKey", type text}, {"DataInicio", type date}, {"DataFim", type date}, {"MetaPlanejada", Int64.Type}}),
+				    #"Início do Mês Inserido" = Table.AddColumn(#"Tipo Alterado", "Início do Mês", each Date.StartOfMonth([DataInicio]), type date),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Início do Mês Inserido",{{"Início do Mês", "DataReferencia"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

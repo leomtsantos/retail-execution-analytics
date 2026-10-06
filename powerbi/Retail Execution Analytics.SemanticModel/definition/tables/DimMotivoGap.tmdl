@@ -1,0 +1,50 @@
+table DimMotivoGap
+	lineageTag: 287b1149-44dc-4132-b77d-f03c15479ced
+
+	column MotivoGapKey
+		dataType: string
+		lineageTag: cd60aa89-bd1a-41da-9972-9d3f0d0f385c
+		summarizeBy: none
+		sourceColumn: MotivoGapKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MotivoMicro
+		dataType: string
+		lineageTag: 2575f576-439a-49a2-bd02-6e69594510cb
+		summarizeBy: none
+		sourceColumn: MotivoMicro
+
+		annotation SummarizationSetBy = Automatic
+
+	column MotivoMacro
+		dataType: string
+		lineageTag: 88c6a9ea-2cb5-44fe-9484-e71bc623108e
+		summarizeBy: none
+		sourceColumn: MotivoMacro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsabilidade
+		dataType: string
+		lineageTag: ddd4f87e-c781-425a-a95f-97abfd135648
+		summarizeBy: none
+		sourceColumn: Responsabilidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMotivoGap = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\retail-execution-analytics\data\DimMotivoGap.csv"),[Delimiter=";", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"MotivoGapKey", type text}, {"MotivoMicro", type text}, {"MotivoMacro", type text}, {"Responsabilidade", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

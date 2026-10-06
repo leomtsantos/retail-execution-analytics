@@ -1,0 +1,92 @@
+table DimCalendario
+	lineageTag: 1fe7e4a1-6757-441d-9efb-786d75eb6167
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 146ef2fd-69fb-4965-b0d0-ec541e5a1158
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b9b49c1-6d4e-4743-9d24-5ada46e6f672
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: b5f57afa-cf37-46a4-80dc-8642c8a41078
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroMes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c9010b0-4b3e-48d9-9e0d-a1c9f526358b
+		summarizeBy: sum
+		sourceColumn: NumeroMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 37058324-cce2-4d45-8a1a-6fcd2e0a9058
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: NumeroMes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		dataType: string
+		lineageTag: 920bf8d7-afec-4aca-bac6-9cd2f202211e
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemana
+		dataType: int64
+		formatString: 0
+		lineageTag: d223f6b1-9255-43ca-aa72-b9741ebbd904
+		summarizeBy: sum
+		sourceColumn: DiaSemana
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Data Hierarquia'
+		lineageTag: 93a313d6-e3c8-4d98-b4e4-9df1f76a5104
+
+		level Data
+			lineageTag: 29e3b14f-c997-421e-a29f-6ad2d1893cb2
+			column: Data
+
+	partition DimCalendario = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\retail-execution-analytics\data\DimCalendario.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data", type date}, {"Ano", Int64.Type}, {"Trimestre", Int64.Type}, {"NumeroMes", Int64.Type}, {"Mes", type text}, {"AnoMes", type text}, {"DiaSemana", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

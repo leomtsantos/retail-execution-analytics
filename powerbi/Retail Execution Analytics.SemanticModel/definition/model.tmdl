@@ -1,0 +1,29 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimCalendario","DimLoja","DimTarefa","DimEquipe","DimMotivoGap","FatoExecucao","FatoPlanejamento","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimCalendario
+ref table DateTableTemplate_f9ba93f3-a835-46fe-93d6-05de52d7a8aa
+ref table DimLoja
+ref table DimTarefa
+ref table DimEquipe
+ref table DimMotivoGap
+ref table FatoExecucao
+ref table FatoPlanejamento
+ref table LocalDateTable_76c877d2-b14c-4365-8099-f0733e1d3705
+ref table LocalDateTable_bc71342e-bb8e-4704-b4c0-f52431c834b6
+ref table _Medidas
+
+ref cultureInfo pt-BR
+

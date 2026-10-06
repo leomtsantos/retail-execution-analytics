@@ -1,0 +1,42 @@
+relationship 3c8c3fb7-5495-447c-9e51-ef7608695d6e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FatoPlanejamento.DataInicio
+	toColumn: LocalDateTable_76c877d2-b14c-4365-8099-f0733e1d3705.Date
+
+relationship cebff94c-7234-436f-8b2d-64e08dc4d82a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FatoPlanejamento.DataFim
+	toColumn: LocalDateTable_bc71342e-bb8e-4704-b4c0-f52431c834b6.Date
+
+relationship b95a9629-160a-9365-10f0-4389f630f062
+	fromColumn: FatoExecucao.Data
+	toColumn: DimCalendario.Data
+
+relationship 7f625440-93f9-945b-4b01-f84f1f64243e
+	fromColumn: FatoExecucao.LojaKey
+	toColumn: DimLoja.LojaKey
+
+relationship 74c255c2-f5cd-a1f7-da62-e7e6ad6052cd
+	fromColumn: FatoExecucao.TarefaKey
+	toColumn: DimTarefa.TarefaKey
+
+relationship 2ca0a927-9432-48b2-f858-81b7e1601f7c
+	fromColumn: FatoExecucao.EquipeKey
+	toColumn: DimEquipe.EquipeKey
+
+relationship 38ea0b0e-6c5a-4628-fa26-f4092e4cac45
+	fromColumn: FatoExecucao.MotivoGapKey
+	toColumn: DimMotivoGap.MotivoGapKey
+
+relationship 0c283b53-f79c-1ff5-1c61-f34ddea94a5f
+	fromColumn: FatoPlanejamento.LojaKey
+	toColumn: DimLoja.LojaKey
+
+relationship bc394278-9ba1-f25e-adc7-ed88b68cf529
+	fromColumn: FatoPlanejamento.TarefaKey
+	toColumn: DimTarefa.TarefaKey
+
+relationship f8c897e5-b6da-d997-e6a6-7039a0957920
+	fromColumn: FatoPlanejamento.DataReferencia
+	toColumn: DimCalendario.Data
+

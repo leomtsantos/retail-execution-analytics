@@ -1,0 +1,74 @@
+table DimEquipe
+	lineageTag: 6e88e6d7-9860-4c06-afc9-e9c4b0e9b4c4
+
+	column EquipeKey
+		dataType: string
+		lineageTag: f1db1847-14cb-407d-969f-7ac601e96627
+		summarizeBy: none
+		sourceColumn: EquipeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Promotor
+		dataType: string
+		lineageTag: 723e3fe8-0dea-4e8e-848c-6b53e5e76269
+		summarizeBy: none
+		sourceColumn: Promotor
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupervisorKey
+		dataType: string
+		lineageTag: 8e60a313-bc7e-4b49-a48c-fed29f147989
+		summarizeBy: none
+		sourceColumn: SupervisorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supervisor
+		dataType: string
+		lineageTag: 885cc4d8-416c-4b49-af3e-c59341429d28
+		summarizeBy: none
+		sourceColumn: Supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regional
+		dataType: string
+		lineageTag: fdf95a29-a047-43a2-82e4-8ae099e53314
+		summarizeBy: none
+		sourceColumn: Regional
+
+		annotation SummarizationSetBy = Automatic
+
+	column GR
+		dataType: string
+		lineageTag: 811817bf-1a6b-44fd-9a39-96010b6192a5
+		summarizeBy: none
+		sourceColumn: GR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GN
+		dataType: string
+		lineageTag: f2a1b157-98cb-4a65-aee8-42774f0bc7c5
+		summarizeBy: none
+		sourceColumn: GN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEquipe = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\retail-execution-analytics\data\DimEquipe.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"EquipeKey", type text}, {"Promotor", type text}, {"SupervisorKey", type text}, {"Supervisor", type text}, {"Regional", type text}, {"GR", type text}, {"GN", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

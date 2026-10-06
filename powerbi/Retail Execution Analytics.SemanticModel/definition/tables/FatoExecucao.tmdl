@@ -1,0 +1,112 @@
+table FatoExecucao
+	lineageTag: 38fd73bf-586b-4bb7-aa66-c678be204b6c
+
+	column ExecucaoKey
+		dataType: string
+		lineageTag: ddaaebca-51f6-42d2-93c6-69901e55d0c8
+		summarizeBy: none
+		sourceColumn: ExecucaoKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fede49dd-9f99-4e82-a1a6-986f70c9b275
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LojaKey
+		dataType: string
+		lineageTag: 5a2eec02-45e6-4c7e-a9b1-e9002046bdc4
+		summarizeBy: none
+		sourceColumn: LojaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaKey
+		dataType: string
+		lineageTag: 42dd6097-593f-40e8-a865-353b86f4ba16
+		summarizeBy: none
+		sourceColumn: TarefaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EquipeKey
+		dataType: string
+		lineageTag: e7e57bb5-aa2e-4bd2-b5e3-b38c03634cdb
+		summarizeBy: none
+		sourceColumn: EquipeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MotivoGapKey
+		dataType: string
+		lineageTag: 6e3641c1-e1bc-4bab-96dd-305bd292183d
+		summarizeBy: none
+		sourceColumn: MotivoGapKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meta
+		dataType: int64
+		formatString: 0
+		lineageTag: a6c70257-7ba1-4d1e-be74-a40f5e2ee7bf
+		summarizeBy: sum
+		sourceColumn: Meta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Executado
+		dataType: int64
+		formatString: 0
+		lineageTag: 078e0223-cb8a-4fff-bcf2-23e4ce447b28
+		summarizeBy: sum
+		sourceColumn: Executado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gap
+		dataType: int64
+		formatString: 0
+		lineageTag: e7e94daa-3b28-43bb-98ec-dd2bf6b72265
+		summarizeBy: sum
+		sourceColumn: Gap
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pontuacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 07588f9b-7778-42eb-86ba-191d71d2bc1d
+		summarizeBy: sum
+		sourceColumn: Pontuacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 9fd6901b-12b6-4b2c-9374-0b2e5fbf687d
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FatoExecucao = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\leona\retail-execution-analytics\data\FatoExecucao.csv"),[Delimiter=";", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ExecucaoKey", type text}, {"Data", type date}, {"LojaKey", type text}, {"TarefaKey", type text}, {"EquipeKey", type text}, {"MotivoGapKey", type text}, {"Meta", Int64.Type}, {"Executado", Int64.Type}, {"Gap", Int64.Type}, {"Pontuacao", Int64.Type}, {"Status", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

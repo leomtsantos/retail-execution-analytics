@@ -1,0 +1,37 @@
+﻿Tabela;Campo;Tipo;Papel;Descricao
+FatoExecucao;ExecucaoKey;Texto;PK;Identificador único da execução
+FatoExecucao;Data;Data;FK → DimCalendario;Data da visita/medição
+FatoExecucao;LojaKey;Texto;FK → DimLoja;Loja onde ocorreu a execução
+FatoExecucao;TarefaKey;Texto;FK → DimTarefa;Material/ação avaliada
+FatoExecucao;EquipeKey;Texto;FK → DimEquipe;Promotor responsável
+FatoExecucao;MotivoGapKey;Texto;FK → DimMotivoGap;"Motivo do gap; vazio quando executado"
+FatoExecucao;Meta;Inteiro;Medida;Meta esperada
+FatoExecucao;Executado;Inteiro;Medida;Quantidade executada
+FatoExecucao;Gap;Inteiro;Medida;"1 quando há gap; 0 caso contrário"
+FatoExecucao;Pontuacao;Inteiro;Medida;"100 quando executado; 0 quando gap"
+FatoExecucao;Status;Texto;Atributo;Executado ou Gap
+FatoPlanejamento;PlanejamentoKey;Texto;PK;Identificador do planejamento
+FatoPlanejamento;LojaKey;Texto;FK → DimLoja;Loja planejada
+FatoPlanejamento;TarefaKey;Texto;FK → DimTarefa;Tarefa planejada
+FatoPlanejamento;DataInicio;Data;Período;Início da vigência
+FatoPlanejamento;DataFim;Data;Período;Fim da vigência
+FatoPlanejamento;MetaPlanejada;Inteiro;Medida;Meta negociada para o período
+DimLoja;LojaKey;Texto;PK;Identificador fictício da loja
+DimLoja;NomeLoja;Texto;Atributo;Nome fictício da loja
+DimLoja;Bandeira;Texto;Atributo;Rede varejista fictícia
+DimLoja;Canal;Texto;Atributo;Canal de atuação
+DimLoja;AmbienteVarejo;Texto;Atributo;Formato da loja
+DimLoja;Regional;Texto;Atributo;Regional operacional
+DimTarefa;TarefaKey;Texto;PK;Identificador da tarefa
+DimTarefa;Tarefa;Texto;Atributo;Tipo de execução
+DimTarefa;Categoria;Texto;Atributo;Categoria da tarefa
+DimEquipe;EquipeKey;Texto;PK;Identificador do promotor
+DimEquipe;Promotor;Texto;Atributo;Promotor fictício
+DimEquipe;Supervisor;Texto;Atributo;Supervisor fictício
+DimEquipe;Regional;Texto;Atributo;Regional da equipe
+DimEquipe;GR;Texto;Atributo;Gerência regional fictícia
+DimEquipe;GN;Texto;Atributo;Gerência nacional fictícia
+DimMotivoGap;MotivoGapKey;Texto;PK;Identificador do motivo
+DimMotivoGap;MotivoMicro;Texto;Atributo;Causa detalhada
+DimMotivoGap;MotivoMacro;Texto;Atributo;Grupo consolidado
+DimMotivoGap;Responsabilidade;Texto;Atributo;Área/processo associado

@@ -1,0 +1,493 @@
+table _Medidas
+	lineageTag: 39aa5c70-2adf-40d6-81c7-81454e9dfa90
+
+	measure 'Total Planejado' =
+			
+			SUM(FatoPlanejamento[MetaPlanejada])
+		formatString: 0
+		lineageTag: 0a819c32-dcdb-41ac-ae54-366a9d910cb3
+
+	measure 'Total Avaliado' =
+			
+			SUM(FatoExecucao[Meta])
+		formatString: 0
+		lineageTag: 91c596e9-46d0-408f-9c65-3f2e547bc456
+
+	measure 'Total Executado' =
+			
+			SUM(FatoExecucao[Executado])
+		formatString: 0
+		lineageTag: 7725cd5f-95d7-41f1-8c99-4699d74de936
+
+	measure 'Total Gap' =
+			
+			SUM(FatoExecucao[Gap])
+		formatString: 0
+		lineageTag: e7cf6984-95b8-495d-a100-4f2d758e1475
+
+	measure 'Taxa de Execução' =
+			
+			DIVIDE(
+			    [Total Executado],
+			    [Total Avaliado],
+			    0
+			)
+		lineageTag: 72962e97-4d55-4c54-a582-7c142550f3f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Gap' =
+			
+			DIVIDE(
+			    [Total Gap],
+			    [Total Avaliado],
+			    0
+			)
+		lineageTag: 75d53347-7768-4056-b7be-0321416e274a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lojas com Gap' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(FatoExecucao[LojaKey]),
+			    FatoExecucao[Gap] = 1
+			)
+		formatString: 0
+		lineageTag: 1190d17b-1b73-4d62-b68c-1d5bbde8bda6
+
+	measure 'Total de Lojas' =
+			
+			DISTINCTCOUNT(FatoExecucao[LojaKey])
+		formatString: 0
+		lineageTag: 896a8ee8-b49e-44d6-8bdf-63d96fd6cade
+
+	measure '% Lojas com Gap' =
+			
+			DIVIDE(
+			    [Lojas com Gap],
+			    [Total de Lojas],
+			    0
+			)
+		lineageTag: 2a623ca9-6371-4732-ab78-51b7a41d7809
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Execução Mês Anterior' =
+			
+			CALCULATE(
+			    [Taxa de Execução],
+			    DATEADD(
+			        DimCalendario[Data],
+			        -1,
+			        MONTH
+			    )
+			)
+		lineageTag: c8466a60-f025-46f8-accc-36a298389683
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Variação Execução vs Mês Anterior' =
+			
+			[Taxa de Execução] - [Taxa de Execução Mês Anterior]
+		lineageTag: 6e19f371-e231-49e7-bc22-da9b0dda15c7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lojas Avaliadas' =
+			
+			DISTINCTCOUNT(FatoExecucao[LojaKey])
+		formatString: 0
+		lineageTag: b40d7631-9911-4815-86b0-a01efc2ba086
+
+	measure 'Período Selecionado' =
+			
+			VAR MesSelecionado =
+			    SELECTEDVALUE(DimCalendario[Mes])
+			
+			VAR AnoSelecionado =
+			    SELECTEDVALUE(DimCalendario[Ano])
+			
+			RETURN
+			IF(
+			    NOT ISBLANK(MesSelecionado),
+			    MesSelecionado & " de " & AnoSelecionado,
+			    "Ano de " & SELECTEDVALUE(DimCalendario[Ano], "2026")
+			)
+		lineageTag: 242cbb00-4b21-4db8-96b6-f8135b3a73ff
+
+	measure 'Comparativo Execução' =
+			
+			VAR Variacao = [Variação Execução p.p.]
+			VAR UmMesSelecionado =
+			    HASONEVALUE(DimCalendario[AnoMes])
+			RETURN
+			IF(
+			    NOT UmMesSelecionado || ISBLANK(Variacao),
+			    BLANK(),
+			    SWITCH(
+			        TRUE(),
+			        Variacao > 0,
+			            "▲ +" & FORMAT(Variacao, "0.0") & " p.p. vs. mês anterior",
+			        Variacao < 0,
+			            "▼ " & FORMAT(Variacao, "0.0") & " p.p. vs. mês anterior",
+			        "● 0,0 p.p. vs. mês anterior"
+			    )
+			)
+		lineageTag: 5927fde3-e3ce-4b8c-b91b-bd6b30720e06
+
+	measure 'Variação Execução p.p.' =
+			
+			(
+			    [Taxa de Execução] -
+			    [Taxa de Execução Mês Anterior]
+			) * 100
+		lineageTag: f28f806a-541e-4148-9a1b-dccef354418d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regional Crítica' =
+			
+			VAR TabelaRegionais =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DimLoja[Regional]),
+			        "@TaxaGap", CALCULATE([Taxa de Gap])
+			    )
+			
+			VAR PiorRegional =
+			    TOPN(
+			        1,
+			        TabelaRegionais,
+			        [@TaxaGap],
+			        DESC
+			    )
+			
+			VAR NomeRegional =
+			    MAXX(PiorRegional, DimLoja[Regional])
+			
+			VAR TaxaRegional =
+			    MAXX(PiorRegional, [@TaxaGap])
+			
+			RETURN
+			NomeRegional
+			    & " | "
+			    & FORMAT(TaxaRegional, "0.0%")
+		lineageTag: 9bb6c75b-72b9-4113-97e3-45216204447e
+
+	measure 'Cor Gap Regional' =
+			
+			VAR TaxaAtual =
+			    [Taxa de Gap]
+			
+			VAR MediaRegionais =
+			    AVERAGEX(
+			        ALLSELECTED(DimLoja[Regional]),
+			        CALCULATE([Taxa de Gap])
+			    )
+			
+			VAR RankingRegional =
+			    RANKX(
+			        ALLSELECTED(DimLoja[Regional]),
+			        [Taxa de Gap],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(TaxaAtual), "#94A3B8",
+			    RankingRegional = 1, "#DC2626",
+			    TaxaAtual > MediaRegionais, "#D97706",
+			    "#94A3B8"
+			)
+		lineageTag: 14a07f4d-6059-4984-9a83-52579d6a5761
+
+	measure 'Cor Gap Tarefa' =
+			
+			VAR TaxaAtual =
+			    [Taxa de Gap]
+			
+			VAR MediaTarefas =
+			    AVERAGEX(
+			        ALLSELECTED(DimTarefa[Tarefa]),
+			        CALCULATE([Taxa de Gap])
+			    )
+			
+			VAR RankingTarefa =
+			    RANKX(
+			        ALLSELECTED(DimTarefa[Tarefa]),
+			        [Taxa de Gap],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(TaxaAtual), "#94A3B8",
+			    RankingTarefa = 1, "#DC2626",
+			    TaxaAtual > MediaTarefas, "#D97706",
+			    "#94A3B8"
+			)
+		lineageTag: 3643408c-b5e4-4e0d-b1e3-f3aaf0556f30
+
+	measure 'Cor Causa Gap' =
+			
+			VAR RankingCausa =
+			    RANKX(
+			        ALLSELECTED(DimMotivoGap[MotivoMacro]),
+			        [Total Gap],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			
+			RETURN
+			IF(
+			    RankingCausa = 1,
+			    "#DC2626",
+			    "#64748B"
+			)
+		lineageTag: b436f88c-660c-4da2-ab14-883b22bef892
+
+	measure 'Cor Comparativo Execução' =
+			
+			VAR Variacao =
+			    [Variação Execução p.p.]
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(Variacao), "#667085",
+			    Variacao > 0, "#15803D",
+			    Variacao < 0, "#DC2626",
+			    "#667085"
+			)
+		lineageTag: 99ab470d-bf43-426f-a651-0d74dfa685ce
+
+	measure 'Regional Crítica Nome' =
+			
+			VAR TabelaRegionais =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DimLoja[Regional]),
+			        "@TaxaGap", CALCULATE([Taxa de Gap])
+			    )
+			VAR PiorRegional =
+			    TOPN(
+			        1,
+			        TabelaRegionais,
+			        [@TaxaGap], DESC
+			    )
+			RETURN
+			MAXX(PiorRegional, DimLoja[Regional])
+		lineageTag: be4c347b-1644-4110-a48c-236b3a1588cf
+
+	measure 'Taxa Regional Crítica' =
+			
+			VAR TabelaRegionais =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DimLoja[Regional]),
+			        "@TaxaGap", CALCULATE([Taxa de Gap])
+			    )
+			VAR PiorRegional =
+			    TOPN(
+			        1,
+			        TabelaRegionais,
+			        [@TaxaGap], DESC
+			    )
+			RETURN
+			MAXX(PiorRegional, [@TaxaGap])
+		lineageTag: 92448951-bb27-4eba-a5bb-fce702e7311c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Detalhe Regional Crítica' =
+			
+			VAR Taxa = [Taxa Regional Crítica]
+			RETURN
+			IF(
+			    ISBLANK(Taxa),
+			    BLANK(),
+			    FORMAT(Taxa, "0.0%") & " de gap"
+			)
+		lineageTag: 32fb5bea-8bd5-4246-a7f5-66470a424d9a
+
+	measure 'Principal Causa Gap' =
+			
+			VAR TabelaCausas =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DimMotivoGap[MotivoMacro]),
+			        "@Gap", CALCULATE([Total Gap])
+			    )
+			VAR Principal =
+			    TOPN(
+			        1,
+			        TabelaCausas,
+			        [@Gap], DESC,
+			        DimMotivoGap[MotivoMacro], ASC
+			    )
+			RETURN
+			    MAXX(
+			        Principal,
+			        DimMotivoGap[MotivoMacro]
+			    )
+		lineageTag: c5b68864-8fc0-41a8-8d2f-14a44f4b930a
+
+	measure 'Tarefa Crítica' =
+			
+			VAR TabelaTarefas =
+			    ADDCOLUMNS(
+			        ALLSELECTED(DimTarefa[Tarefa]),
+			        "@Taxa", CALCULATE([Taxa de Gap])
+			    )
+			VAR Principal =
+			    TOPN(
+			        1,
+			        TabelaTarefas,
+			        [@Taxa], DESC,
+			        DimTarefa[Tarefa], ASC
+			    )
+			RETURN
+			    MAXX(
+			        Principal,
+			        DimTarefa[Tarefa]
+			    )
+		lineageTag: 4a6e36e0-3ccf-48f6-bc06-13fb51c29969
+
+	measure 'Total Gap Principal Causa' =
+			
+			VAR CausaPrincipal = [Principal Causa Gap]
+			
+			RETURN
+			CALCULATE(
+			    [Total Gap],
+			    KEEPFILTERS(
+			        DimMotivoGap[MotivoMacro] = CausaPrincipal
+			    )
+			)
+		formatString: 0
+		lineageTag: 9161450e-f426-4abd-91e3-3f8d517992d7
+
+	measure 'Detalhe Principal Causa' =
+			
+			VAR Total = [Total Gap Principal Causa]
+			
+			RETURN
+			IF(
+			    ISBLANK(Total),
+			    BLANK(),
+			    FORMAT(Total, "#,##0") & " gaps"
+			)
+		lineageTag: d563641e-b582-452b-b725-99ab008d8091
+
+	measure 'Detalhe Tarefa Crítica' =
+			
+			VAR Taxa = [Taxa Tarefa Crítica]
+			
+			RETURN
+			IF(
+			    ISBLANK(Taxa),
+			    BLANK(),
+			    FORMAT(Taxa, "0.0%") & " de gap"
+			)
+		lineageTag: 3dbdb5a7-0b58-43ae-a157-cf4e368086f8
+
+	measure 'Taxa Tarefa Crítica' =
+			
+			VAR TarefaCritica =
+			    [Tarefa Crítica]
+			RETURN
+			CALCULATE(
+			    [Taxa de Gap],
+			    KEEPFILTERS(
+			        DimTarefa[Tarefa] = TarefaCritica
+			    )
+			)
+		lineageTag: daab38c2-3930-40d6-9755-858ecb44d2d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cor Causa Micro' =
+			
+			VAR RankingCausa =
+			    RANKX(
+			        ALLSELECTED(DimMotivoGap[MotivoMicro]),
+			        [Total Gap],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			RETURN
+			IF(
+			    RankingCausa = 1,
+			    "#DC2626",
+			    "#64748B"
+			)
+		lineageTag: 9d8e1110-29b6-4d43-9f39-aab5eb2007c5
+
+	measure 'Cor Gap Canal' =
+			
+			VAR RankingCanal =
+			    RANKX(
+			        ALLSELECTED(DimLoja[Canal]),
+			        [Taxa de Gap],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			RETURN
+			    IF(
+			        ISBLANK([Taxa de Gap]),
+			        "#94A3B8",
+			        IF(
+			            RankingCanal = 1,
+			            "#DC2626",
+			            "#94A3B8"
+			        )
+			    )
+		lineageTag: 67d0bd16-8c30-497c-8c1f-2fa67b66e6ca
+
+	measure 'Cor Gap Ambiente' =
+			
+			VAR RankingAmbiente =
+			    RANKX(
+			        ALLSELECTED(DimLoja[AmbienteVarejo]),
+			        [Taxa de Gap],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			RETURN
+			    IF(
+			        ISBLANK([Taxa de Gap]),
+			        "#94A3B8",
+			        IF(
+			            RankingAmbiente = 1,
+			            "#DC2626",
+			            "#94A3B8"
+			        )
+			    )
+		lineageTag: 54abb536-b8f0-4de7-94e1-e655d191e8de
+
+	column Placeholder
+		dataType: string
+		lineageTag: 89d8e0cf-705f-47b5-bd92-a614608681f4
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Placeholder = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Placeholder", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

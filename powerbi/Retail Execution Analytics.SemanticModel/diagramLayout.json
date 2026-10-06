@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 786.46639616560617,
+            "y": 6.341999162575
+          },
+          "nodeIndex": "DimCalendario",
+          "nodeLineageTag": "1fe7e4a1-6757-441d-9efb-786d75eb6167",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1058.40919357641,
+            "y": 300.28395018100252
+          },
+          "nodeIndex": "DimLoja",
+          "nodeLineageTag": "66c4bb28-f4fc-4a88-8e4d-b5c5a6caaef3",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1326.3408193129053,
+            "y": 301.58406067199917
+          },
+          "nodeIndex": "DimTarefa",
+          "nodeLineageTag": "3716b194-29a0-4e32-a640-9c68cb2e7bf1",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1591.5565961901561,
+            "y": 300.85265110747321
+          },
+          "nodeIndex": "DimEquipe",
+          "nodeLineageTag": "6e88e6d7-9860-4c06-afc9-e9c4b0e9b4c4",
+          "size": {
+            "height": 266.3213309141056,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 505.95059985876321,
+            "y": 296.41132726089467
+          },
+          "nodeIndex": "DimMotivoGap",
+          "nodeLineageTag": "287b1149-44dc-4132-b77d-f03c15479ced",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 788.49314046008385,
+            "y": 298.07739803376364
+          },
+          "nodeIndex": "FatoExecucao",
+          "nodeLineageTag": "38fd73bf-586b-4bb7-aa66-c678be204b6c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 791.373325853062,
+            "y": 625.85195415020985
+          },
+          "nodeIndex": "FatoPlanejamento",
+          "nodeLineageTag": "4fdb2af8-1731-49fe-9ab5-76dd3b678b09",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 111.07149584705962,
+            "y": 292.94632096929769
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "39aa5c70-2adf-40d6-81c7-81454e9dfa90",
+          "size": {
+            "height": 336.53996929441769,
+            "width": 234
+          },
+          "zIndex": 8
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 70.955543900968848,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

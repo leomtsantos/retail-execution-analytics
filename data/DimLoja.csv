@@ -1,0 +1,101 @@
+﻿LojaKey;NomeLoja;Bandeira;Canal;AmbienteVarejo;Regional
+L0001;Loja 001;Rede Aurora;Farma;Farmácia Mass;Sudeste I
+L0002;Loja 002;Atacado União;Varejo Alimentar;Mercado de Bairro;Sudeste II
+L0003;Loja 003;SuperMais;Atacarejo;Cash & Carry;Sul
+L0004;Loja 004;Nova Farma;Supermercado;Hipermercado;Nordeste
+L0005;Loja 005;BemEstar;Farma;Farmácia Popular;Centro-Oeste
+L0006;Loja 006;Vida Farma;Varejo Alimentar;Mercado de Bairro;Sudeste I
+L0007;Loja 007;Mercado Prime;Atacarejo;Cash & Carry;Sudeste II
+L0008;Loja 008;MaxCompra;Atacarejo;Cash & Carry;Sul
+L0009;Loja 009;Rede Aurora;Supermercado;Hipermercado;Nordeste
+L0010;Loja 010;Mercado Prime;Farma;Farmácia Premium;Centro-Oeste
+L0011;Loja 011;MaxCompra;Varejo Alimentar;Mercado de Bairro;Sudeste I
+L0012;Loja 012;Rede Aurora;Atacarejo;Cash & Carry;Sudeste II
+L0013;Loja 013;Atacado União;Supermercado;Supermercado Grande;Sul
+L0014;Loja 014;SuperMais;Farma;Farmácia Premium;Nordeste
+L0015;Loja 015;Nova Farma;Farma;Farmácia Premium;Centro-Oeste
+L0016;Loja 016;BemEstar;Varejo Alimentar;Mercado de Bairro;Sudeste I
+L0017;Loja 017;Vida Farma;Atacarejo;Cash & Carry;Sudeste II
+L0018;Loja 018;Mercado Prime;Supermercado;Hipermercado;Sul
+L0019;Loja 019;BemEstar;Farma;Farmácia Mass;Nordeste
+L0020;Loja 020;Vida Farma;Varejo Alimentar;Mercado de Bairro;Centro-Oeste
+L0021;Loja 021;Mercado Prime;Atacarejo;Cash & Carry;Sudeste I
+L0022;Loja 022;MaxCompra;Atacarejo;Cash & Carry;Sudeste II
+L0023;Loja 023;Rede Aurora;Supermercado;Supermercado Grande;Sul
+L0024;Loja 024;Atacado União;Farma;Farmácia Popular;Nordeste
+L0025;Loja 025;SuperMais;Varejo Alimentar;Mercado de Bairro;Centro-Oeste
+L0026;Loja 026;Nova Farma;Atacarejo;Cash & Carry;Sudeste I
+L0027;Loja 027;BemEstar;Supermercado;Supermercado Grande;Sudeste II
+L0028;Loja 028;SuperMais;Farma;Farmácia Mass;Sul
+L0029;Loja 029;Nova Farma;Farma;Farmácia Popular;Nordeste
+L0030;Loja 030;BemEstar;Varejo Alimentar;Mercado de Bairro;Centro-Oeste
+L0031;Loja 031;Vida Farma;Atacarejo;Cash & Carry;Sudeste I
+L0032;Loja 032;Mercado Prime;Supermercado;Supermercado Grande;Sudeste II
+L0033;Loja 033;MaxCompra;Farma;Farmácia Premium;Sul
+L0034;Loja 034;Rede Aurora;Varejo Alimentar;Mercado de Bairro;Nordeste
+L0035;Loja 035;Atacado União;Atacarejo;Cash & Carry;Centro-Oeste
+L0036;Loja 036;SuperMais;Atacarejo;Cash & Carry;Sudeste I
+L0037;Loja 037;Rede Aurora;Supermercado;Supermercado Pequeno;Sudeste II
+L0038;Loja 038;Atacado União;Farma;Farmácia Premium;Sul
+L0039;Loja 039;SuperMais;Varejo Alimentar;Mercado de Bairro;Nordeste
+L0040;Loja 040;Nova Farma;Atacarejo;Cash & Carry;Centro-Oeste
+L0041;Loja 041;BemEstar;Supermercado;Hipermercado;Sudeste I
+L0042;Loja 042;Vida Farma;Farma;Farmácia Popular;Sudeste II
+L0043;Loja 043;Mercado Prime;Farma;Farmácia Premium;Sul
+L0044;Loja 044;MaxCompra;Varejo Alimentar;Mercado de Bairro;Nordeste
+L0045;Loja 045;Rede Aurora;Atacarejo;Cash & Carry;Centro-Oeste
+L0046;Loja 046;Mercado Prime;Supermercado;Supermercado Pequeno;Sudeste I
+L0047;Loja 047;MaxCompra;Farma;Farmácia Premium;Sudeste II
+L0048;Loja 048;Rede Aurora;Varejo Alimentar;Mercado de Bairro;Sul
+L0049;Loja 049;Atacado União;Atacarejo;Cash & Carry;Nordeste
+L0050;Loja 050;SuperMais;Atacarejo;Cash & Carry;Centro-Oeste
+L0051;Loja 051;Nova Farma;Supermercado;Hipermercado;Sudeste I
+L0052;Loja 052;BemEstar;Farma;Farmácia Premium;Sudeste II
+L0053;Loja 053;Vida Farma;Varejo Alimentar;Mercado de Bairro;Sul
+L0054;Loja 054;Mercado Prime;Atacarejo;Cash & Carry;Nordeste
+L0055;Loja 055;BemEstar;Supermercado;Supermercado Pequeno;Centro-Oeste
+L0056;Loja 056;Vida Farma;Farma;Farmácia Premium;Sudeste I
+L0057;Loja 057;Mercado Prime;Farma;Farmácia Premium;Sudeste II
+L0058;Loja 058;MaxCompra;Varejo Alimentar;Mercado de Bairro;Sul
+L0059;Loja 059;Rede Aurora;Atacarejo;Cash & Carry;Nordeste
+L0060;Loja 060;Atacado União;Supermercado;Supermercado Pequeno;Centro-Oeste
+L0061;Loja 061;SuperMais;Farma;Farmácia Popular;Sudeste I
+L0062;Loja 062;Nova Farma;Varejo Alimentar;Mercado de Bairro;Sudeste II
+L0063;Loja 063;BemEstar;Atacarejo;Cash & Carry;Sul
+L0064;Loja 064;SuperMais;Atacarejo;Cash & Carry;Nordeste
+L0065;Loja 065;Nova Farma;Supermercado;Supermercado Pequeno;Centro-Oeste
+L0066;Loja 066;BemEstar;Farma;Farmácia Premium;Sudeste I
+L0067;Loja 067;Vida Farma;Varejo Alimentar;Mercado de Bairro;Sudeste II
+L0068;Loja 068;Mercado Prime;Atacarejo;Cash & Carry;Sul
+L0069;Loja 069;MaxCompra;Supermercado;Hipermercado;Nordeste
+L0070;Loja 070;Rede Aurora;Farma;Farmácia Mass;Centro-Oeste
+L0071;Loja 071;Atacado União;Farma;Farmácia Premium;Sudeste I
+L0072;Loja 072;SuperMais;Varejo Alimentar;Mercado de Bairro;Sudeste II
+L0073;Loja 073;Rede Aurora;Atacarejo;Cash & Carry;Sul
+L0074;Loja 074;Atacado União;Supermercado;Supermercado Pequeno;Nordeste
+L0075;Loja 075;SuperMais;Farma;Farmácia Popular;Centro-Oeste
+L0076;Loja 076;Nova Farma;Varejo Alimentar;Mercado de Bairro;Sudeste I
+L0077;Loja 077;BemEstar;Atacarejo;Cash & Carry;Sudeste II
+L0078;Loja 078;Vida Farma;Atacarejo;Cash & Carry;Sul
+L0079;Loja 079;Mercado Prime;Supermercado;Supermercado Grande;Nordeste
+L0080;Loja 080;MaxCompra;Farma;Farmácia Premium;Centro-Oeste
+L0081;Loja 081;Rede Aurora;Varejo Alimentar;Mercado de Bairro;Sudeste I
+L0082;Loja 082;Mercado Prime;Atacarejo;Cash & Carry;Sudeste II
+L0083;Loja 083;MaxCompra;Supermercado;Supermercado Pequeno;Sul
+L0084;Loja 084;Rede Aurora;Farma;Farmácia Popular;Nordeste
+L0085;Loja 085;Atacado União;Farma;Farmácia Premium;Centro-Oeste
+L0086;Loja 086;SuperMais;Varejo Alimentar;Mercado de Bairro;Sudeste I
+L0087;Loja 087;Nova Farma;Atacarejo;Cash & Carry;Sudeste II
+L0088;Loja 088;BemEstar;Supermercado;Supermercado Grande;Sul
+L0089;Loja 089;Vida Farma;Farma;Farmácia Mass;Nordeste
+L0090;Loja 090;Mercado Prime;Varejo Alimentar;Mercado de Bairro;Centro-Oeste
+L0091;Loja 091;BemEstar;Atacarejo;Cash & Carry;Sudeste I
+L0092;Loja 092;Vida Farma;Atacarejo;Cash & Carry;Sudeste II
+L0093;Loja 093;Mercado Prime;Supermercado;Supermercado Grande;Sul
+L0094;Loja 094;MaxCompra;Farma;Farmácia Popular;Nordeste
+L0095;Loja 095;Rede Aurora;Varejo Alimentar;Mercado de Bairro;Centro-Oeste
+L0096;Loja 096;Atacado União;Atacarejo;Cash & Carry;Sudeste I
+L0097;Loja 097;SuperMais;Supermercado;Hipermercado;Sudeste II
+L0098;Loja 098;Nova Farma;Farma;Farmácia Mass;Sul
+L0099;Loja 099;BemEstar;Farma;Farmácia Mass;Nordeste
+L0100;Loja 100;SuperMais;Varejo Alimentar;Mercado de Bairro;Centro-Oeste

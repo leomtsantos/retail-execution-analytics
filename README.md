@@ -1,4 +1,4 @@
-# Retail Execution Analytics
+# Análise de execução no varejo
 
 Projeto de Business Intelligence desenvolvido em Power BI para analisar a execução de materiais promocionais e pontos extras no varejo, comparando o que foi planejado com o que realmente foi executado em campo.
 
@@ -239,18 +239,14 @@ Caso seja necessário atualizar os dados a partir dos CSVs, os caminhos das font
 
 ## O que busquei demonstrar
 
-Mais do que construir um dashboard visualmente agradável, quis utilizar este projeto para demonstrar o processo completo de transformar dados em uma análise de negócio.
+O objetivo deste projeto foi desenvolver uma solução de BI a partir de um problema de negócio que conheci durante minha experiência com Trade Marketing.
 
-O desenvolvimento passou por:
+Além da construção do dashboard, o desenvolvimento envolveu tratamento de dados, modelagem dimensional, definição de regras de negócio e construção de indicadores para acompanhamento da execução no varejo.
 
-**dados sintéticos → tratamento → modelagem → regras de negócio → DAX → visualização → análise**
-
-Esse projeto também representa uma conexão entre minha experiência anterior trabalhando com BI e dados e o caminho que venho construindo em direção à Engenharia de Dados.
-
-Nos meus outros projetos de portfólio, venho trabalhando mais diretamente com pipelines, bancos de dados, transformação de dados, orquestração e cloud. Aqui, o objetivo foi mostrar a outra ponta desse processo: como dados bem estruturados chegam até uma camada analítica capaz de apoiar decisões de negócio.
+A proposta é facilitar a identificação de desvios e permitir que as equipes responsáveis pela operação entendam onde estão os problemas e quais pontos precisam de atenção.
 
 ## Autor
 
 **Leonardo Santos**
 
-Profissional com experiência em BI e dados, atualmente aprofundando conhecimentos e desenvolvendo projetos voltados para Engenharia de Dados.
+Profissional de Business Intelligence e análise de dados, com experiência em indicadores operacionais, desenvolvimento de dashboards e automação de processos.

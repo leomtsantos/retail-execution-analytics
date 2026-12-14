@@ -1,252 +1,74 @@
-# Análise de execução no varejo
+**English** | [Português (BR)](README.pt-BR.md)
 
-Projeto de Business Intelligence desenvolvido em Power BI para analisar a execução de materiais promocionais e pontos extras no varejo, comparando o que foi planejado com o que realmente foi executado em campo.
+# Retail Execution Analytics
 
-O projeto foi construído com dados 100% sintéticos e reúne preparação dos dados, modelagem dimensional, regras de negócio, medidas em DAX e duas visões analíticas no Power BI.
+A Power BI project analyzing promotional materials and secondary displays in retail stores, comparing planned activities with actual field execution. It combines synthetic data, data preparation, dimensional modeling, business rules, DAX measures and two analytical report pages.
 
-## Sobre o projeto
+## Background
 
-A ideia deste projeto surgiu a partir da minha experiência profissional trabalhando com BI e dados em uma operação de Trade Marketing da NIVEA/Beiersdorf.
+The project draws on my professional BI experience in the NIVEA/Beiersdorf trade marketing operation, where I worked with retail execution data, operational indicators, automation and dashboards. It addresses a familiar business problem through a new dataset, model and visual approach rather than reproducing a company dashboard. No confidential company data, files or materials were used.
 
-Nesse contexto, trabalhei com tratamento e análise de dados de execução no varejo, construção e manutenção de indicadores, automações e dashboards utilizados no acompanhamento da operação.
+## Business scenario
 
-Essa experiência me deu bastante contato com desafios reais envolvendo qualidade de dados, regras de negócio, acompanhamento de execução e transformação de dados em informações úteis para a operação.
+The simulated consumer goods operation plans promotional activities across retail stores. Field teams visit stores and record actual execution.
 
-Como os dados, arquivos e dashboards utilizados profissionalmente são confidenciais, decidi transformar esse conhecimento em um projeto de portfólio utilizando apenas dados sintéticos.
+**Planned → Executed → Gap → Cause → Location**
 
-O objetivo não foi reproduzir um dashboard utilizado pela empresa, mas partir de um problema de negócio que eu já conhecia para desenvolver uma solução nova, com outra base de dados, nova modelagem e uma abordagem visual própria.
-
-## Cenário de negócio
-
-O projeto simula uma operação de Trade Marketing de uma empresa de bens de consumo.
-
-Nesse cenário, materiais promocionais e pontos extras são planejados para diferentes lojas do varejo. Depois, uma equipe de campo realiza as visitas e registra se aquilo que foi planejado foi realmente executado.
-
-A partir desses registros, a análise segue uma lógica simples:
-
-**Planejado → Executado → Gap → Causa → Localização do problema**
-
-Quando uma execução não acontece como esperado, o objetivo não é apenas contabilizar o gap, mas entender:
-
-- onde ele aconteceu;
-- qual tarefa estava envolvida;
-- qual foi a causa;
-- em quais canais e ambientes de varejo os problemas estão concentrados;
-- quais regiões e tarefas merecem maior atenção.
+The analysis identifies where gaps occur, which tasks and causes are involved, and which regions, channels and retail environments require attention.
 
 ## Dashboard
 
-O relatório foi dividido em duas páginas.
+### Executive overview
 
-### 1. Visão Executiva
+Tracks planned and executed activities, execution rate, gaps, trends over time, critical regions and leading gap causes.
 
-A primeira página apresenta uma visão geral da operação e foi construída para responder rapidamente perguntas como:
+![Executive overview](docs/visao-executiva.png)
 
-- quanto foi planejado;
-- quanto foi executado;
-- qual é a taxa de execução;
-- quantos gaps foram identificados;
-- como a execução evolui ao longo do tempo;
-- quais regionais apresentam maior criticidade;
-- quais são as principais causas dos gaps.
+### Gap analysis
 
-![Visão Executiva](docs/visao-executiva.png)
+Investigates broad and detailed causes, channels, retail environments, tasks, gap concentration and gap rates by task.
 
-### 2. Análise de Gaps
+![Gap analysis](docs/analise-gaps.png)
 
-A segunda página aprofunda a investigação dos problemas encontrados na execução.
+## Data model
 
-O objetivo é sair da visão geral e entender **por que os gaps estão acontecendo e onde eles estão concentrados**.
+The dimensional model separates five dimensions (`DimCalendario`, `DimLoja`, `DimEquipe`, `DimTarefa`, `DimMotivoGap`) and two fact tables (`FatoPlanejamento`, `FatoExecucao`). Planning and execution facts support comparisons across shared calendar, store and task dimensions; execution also includes team and gap reason.
 
-A análise considera:
+![Data model](docs/modelo-dados.png)
 
-- causas macro;
-- causas detalhadas;
-- canal;
-- ambiente de varejo;
-- tarefa;
-- concentração de gaps por tarefa e causa;
-- taxa de gap por tarefa.
+## Measures and visual rules
 
-![Análise de Gaps](docs/analise-gaps.png)
-
-## Modelo de dados
-
-O modelo foi estruturado seguindo uma abordagem dimensional, separando dimensões e fatos.
-
-### Dimensões
-
-- `DimCalendario`
-- `DimLoja`
-- `DimEquipe`
-- `DimTarefa`
-- `DimMotivoGap`
-
-### Fatos
-
-- `FatoPlanejamento`
-- `FatoExecucao`
-
-A `FatoPlanejamento` representa aquilo que deveria ser executado.
-
-A `FatoExecucao` contém os registros da execução em campo e permite comparar o resultado realizado com as metas e identificar os gaps.
-
-De forma simplificada:
-
-```text
-DimCalendario ─────┐
-DimLoja ───────────┤
-DimTarefa ─────────┼── FatoExecucao
-DimEquipe ─────────┤
-DimMotivoGap ──────┘
-
-DimCalendario ─────┐
-DimLoja ───────────┼── FatoPlanejamento
-DimTarefa ─────────┘
-```
-
-Essa estrutura permite analisar os indicadores por diferentes dimensões sem concentrar todas as informações em uma única tabela.
-
-## Principais indicadores
-
-Entre as medidas utilizadas no dashboard estão:
-
-- Total Planejado
-- Total Avaliado
-- Total Executado
-- Total Gap
-- Taxa de Execução
-- Taxa de Gap
-- Lojas com Gap
-- Lojas Avaliadas
-- % de Lojas com Gap
-- Taxa de Execução do Mês Anterior
-- Variação da Execução em pontos percentuais
-- Principal Causa de Gap
-- Regional Crítica
-- Tarefa Crítica
-
-Também foram criadas medidas auxiliares para formatação condicional e comportamento dinâmico dos visuais.
-
-Um exemplo é a Taxa de Execução:
+Measures include planned, assessed and executed totals, total gaps, execution and gap rates, stores with gaps, assessed stores, percentage of stores with gaps, previous-month execution rate, percentage-point change, leading gap cause, critical region and critical task.
 
 ```DAX
 Taxa de Execução =
-DIVIDE(
-    [Total Executado],
-    [Total Avaliado],
-    0
-)
-```
+DIVIDE([Total Executado], [Total Avaliado], 0)
 
-E a Taxa de Gap:
-
-```DAX
 Taxa de Gap =
-DIVIDE(
-    [Total Gap],
-    [Total Avaliado],
-    0
-)
+DIVIDE([Total Gap], [Total Avaliado], 0)
 ```
 
-Além dos cálculos básicos, o projeto utiliza contexto de filtro, `CALCULATE`, `ALLSELECTED`, `RANKX`, `TOPN`, `DATEADD` e outras funções para construir análises dinâmicas.
+The report uses filter context, CALCULATE, ALLSELECTED, RANKX, TOPN and DATEADD. Dynamic conditional formatting highlights critical results in red, attention in amber, neutral categories in gray and positive results in green.
 
-## Regras visuais
+## Dataset
 
-Procurei utilizar cores com significado analítico, e não apenas como elemento estético.
+The entirely synthetic dataset simulates approximately 100 stores, 30 field representatives, 10 supervisors, eight task types, 12 months and over 9,000 execution records. Patterns allow analysis across regions, channels, tasks and gap causes.
 
-Por exemplo:
+## Technologies
 
-- vermelho representa maior criticidade;
-- âmbar representa situações de atenção;
-- cinza representa categorias sem destaque crítico;
-- verde é utilizado para resultados positivos.
+Power BI, Power Query, DAX, dimensional modeling, CSV, PBIP/PBIR, Git and GitHub.
 
-As regras são dinâmicas. Isso significa que a categoria destacada pode mudar de acordo com os filtros aplicados no relatório.
+## Repository and usage
 
-No ranking de tarefas, por exemplo, a tarefa com maior taxa de gap é destacada automaticamente.
+- `data/`: dimension and fact CSV files.
+- `dashboard/Retail Execution Analytics.pbix`: report for Power BI Desktop.
+- `docs/`: dashboard and model images.
+- `pbip/`: versionable Power BI project.
 
-## Dados
+Open the PBIX in Power BI Desktop. To refresh from the CSV files, adjust local source paths in Power Query if necessary.
 
-Todos os dados disponibilizados neste repositório são **100% sintéticos** e foram criados exclusivamente para este projeto de portfólio.
+The project demonstrates how business rules, data preparation and analytical modeling support operational decisions.
 
-A base simula uma operação com aproximadamente:
+## Author
 
-- 100 lojas;
-- 30 promotores;
-- 10 supervisores;
-- 8 tipos de tarefa;
-- 12 meses de operação;
-- mais de 9 mil registros de execução.
-
-Foram inseridos padrões nos dados para permitir análises e identificação de comportamentos diferentes entre regiões, canais, tarefas e causas de gap.
-
-**Nenhum dado, arquivo, dashboard ou material confidencial da NIVEA/Beiersdorf foi utilizado ou publicado neste projeto.**
-
-Minha experiência profissional serviu apenas como referência de domínio para a definição do problema de negócio, das regras e dos indicadores analisados.
-
-## Tecnologias utilizadas
-
-- Power BI
-- Power Query
-- DAX
-- Modelagem dimensional
-- CSV
-- Power BI Project (PBIP/PBIR)
-- Git / GitHub
-
-## Estrutura do repositório
-
-```text
-retail-execution-analytics/
-│
-├── README.md
-├── data/
-│   ├── DimCalendario.csv
-│   ├── DimEquipe.csv
-│   ├── DimLoja.csv
-│   ├── DimMotivoGap.csv
-│   ├── DimTarefa.csv
-│   ├── FatoExecucao.csv
-│   └── FatoPlanejamento.csv
-│
-├── dashboard/
-│   └── Retail Execution Analytics.pbix
-│
-├── docs/
-│   ├── visao-executiva.png
-│   ├── analise-gaps.png
-│   └── modelo-dados.png
-│
-└── pbip/
-    └── projeto Power BI
-```
-
-## Como executar
-
-Para visualizar o dashboard diretamente, basta abrir o arquivo:
-
-```text
-dashboard/Retail Execution Analytics.pbix
-```
-
-utilizando o Power BI Desktop.
-
-O repositório também contém a versão do projeto em formato PBIP, permitindo visualizar a estrutura do relatório e do modelo semântico de forma versionável.
-
-Caso seja necessário atualizar os dados a partir dos CSVs, os caminhos das fontes no Power Query podem precisar ser ajustados para o diretório local onde o repositório foi clonado.
-
-## O que busquei demonstrar
-
-O objetivo deste projeto foi desenvolver uma solução de BI a partir de um problema de negócio que conheci durante minha experiência com Trade Marketing.
-
-Além da construção do dashboard, o desenvolvimento envolveu tratamento de dados, modelagem dimensional, definição de regras de negócio e construção de indicadores para acompanhamento da execução no varejo.
-
-A proposta é facilitar a identificação de desvios e permitir que as equipes responsáveis pela operação entendam onde estão os problemas e quais pontos precisam de atenção.
-
-## Autor
-
-**Leonardo Santos**
-
-Profissional de Business Intelligence e análise de dados, com experiência em indicadores operacionais, desenvolvimento de dashboards e automação de processos.
+Leonardo Santos — Business Intelligence and data analytics professional.
